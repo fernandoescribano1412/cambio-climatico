@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Cambio Climático</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+    header {
+      background: linear-gradient(135deg, #2ecc71, #3498db);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    nav {
+      background-color: #1f6f54;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px;
+      position: sticky;
+      top: 0;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    section {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: auto;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    section img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-top: 15px;
+    }
+    h2 {
+      color: #1f6f54;
+    }
+    footer {
+      background-color: #1f6f54;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>El Cambio Climático</h1>
+    <p>Un problema global que nos afecta a todos</p>
+  </header>
+
+  <nav>
+    <a href="#que-es">¿Qué es?</a>
+    <a href="#causas">Causas</a>
+    <a href="#consecuencias">Consecuencias</a>
+    <a href="#acciones">Soluciones</a>
+  </nav>
+
+  <section id="que-es">
+    <h2>¿Qué es el cambio climático?</h2>
+    <p>El cambio climático es el aumento de la temperatura del planeta debido principalmente a la contaminación causada por el ser humano.</p>
+    <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38" alt="Planeta Tierra">
+  </section>
+
+  <section id="causas">
+    <h2>Causas principales</h2>
+    <p>Las principales causas son la quema de combustibles fósiles, la deforestación y la contaminación industrial.</p>
+    <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231" alt="Contaminación">
+  </section>
+
+  <section id="consecuencias">
+    <h2>Consecuencias</h2>
+    <p>Provoca sequías, incendios, deshielo de los polos y afecta a los animales y a las personas.</p>
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" alt="Deshielo">
+  </section>
+
+  <section id="acciones">
+    <h2>¿Qué podemos hacer?</h2>
+    <p>Podemos reciclar, ahorrar energía, usar transporte sostenible y cuidar el medio ambiente.</p>
+    <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1" alt="Cuidar el planeta">
+  </section>
+
+  <footer>
+    <p>Proyecto escolar - 3º ESO | Cambio Climático © 2026</p>
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
